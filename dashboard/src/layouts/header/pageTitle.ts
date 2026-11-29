@@ -8,6 +8,7 @@ const PAGE_TITLES: Record<string, MessageKey> = {
   "/profile": "nav.profile",
   "/settings": "nav.settings",
   "/settings/users": "nav.userManagement",
+  "/claims/intake-v3": "intake.title",
 };
 
 export function pageTitle(pathname: string): MessageKey {

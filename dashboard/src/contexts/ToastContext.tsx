@@ -42,6 +42,10 @@ export function toast(kind: ToastKind, message: string) {
   pendingQueue.push({ kind, message });
 }
 
+toast.success = (message: string) => toast("success", message);
+toast.error = (message: string) => toast("error", message);
+toast.info = (message: string) => toast("info", message);
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const timersRef = useRef<number[]>([]);

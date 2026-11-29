@@ -18,6 +18,10 @@ import LandingPage from "./pages/LandingPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleGuard from "./routes/RoleGuard";
 import LoadingState from "./components/ui/LoadingState";
+import V3AccidentIntakeWizard from "./components/accidents/V3AccidentIntakeWizard";
+import DevV3VisualPreview from "./pages/DevV3VisualPreview";
+import IncidentDetails from "./pages/IncidentDetails";
+import IncidentClaimNew from "./pages/IncidentClaimNew";
 
 
 const MapPage = lazy(() =>
@@ -31,6 +35,7 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
+        {import.meta.env.DEV && <Route path="/__dev/fnol-v3-preview" element={<DevV3VisualPreview />} />}
 
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
@@ -40,6 +45,11 @@ function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/claims" element={<ClaimsList />} />
               <Route path="/claims/:claimId" element={<ClaimDetails />} />
+              <Route path="/incidents/:incidentId" element={<IncidentDetails />} />
+              <Route path="/incidents/:incidentId/claims/new" element={<IncidentClaimNew />} />
+              <Route path="/claims/intake-v2" element={<Navigate to="/claims/intake-v3" replace />} />
+              <Route path="/claims/intake-v3" element={<V3AccidentIntakeWizard />} />
+              <Route path="/claims/intake-v2/preliminary" element={<Navigate to="/claims/intake-v3" replace />} />
               <Route path="/adjusters" element={<AdjustersDirectory />} />
               <Route path="/adjusters/:adjusterId" element={<AdjusterDetails />} />
               <Route
