@@ -15,11 +15,13 @@ import type {
  * Backend contract:
  * POST /api/v1/policies/verify
  * 
- * Request: { policyNumber?, plateNumber?, incidentDate? }
+ * Request: { policyNumber?, plateNumber?, incidentDate?, incidentType? }
  * - At least one of policyNumber or plateNumber is required
  * - incidentDate is optional (YYYY-MM-DD format)
  * 
- * Response: { isEligible, policy, vehicle, customer }
+ * Response: { isEligible, policy, coverage?, vehicle, customer }
+ * - policy.policyKind is the only authoritative policy-kind value.
+ * - policy.policyType is separate metadata and must not be used to infer kind.
  * 
  * Error codes (handle via getApiErrorCode):
  * - VALIDATION_ERROR

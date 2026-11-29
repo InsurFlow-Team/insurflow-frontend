@@ -16,8 +16,15 @@ import ClaimsFilters from "../components/claims/ClaimsFilters";
 import ClaimsPageHeader from "../components/claims/ClaimsPageHeader";
 import ClaimStatsGrid from "../components/claims/ClaimStatsGrid";
 import type { ClaimSummary } from "../types";
+import { getDefaultFnolEntryRoute } from "../utils/fnolEntryRoute";
 
-export default function ClaimsList() {
+export interface ClaimsListProps {
+  useModalIntake?: boolean;
+}
+
+export default function ClaimsList({
+  useModalIntake = false,
+}: ClaimsListProps = {}) {
   const { user } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -91,7 +98,11 @@ export default function ClaimsList() {
         organizationName={user?.organizationName}
         onAddClaim={() => {
           clearErrorBanner();
-          intake.openPolicyVerification();
+          if (useModalIntake) {
+            intake.openPolicyVerification();
+          } else {
+            navigate(getDefaultFnolEntryRoute());
+          }
         }}
       />
 

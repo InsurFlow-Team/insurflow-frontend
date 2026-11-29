@@ -4,6 +4,7 @@ import { render, cleanup } from "@testing-library/react";
 import { screen } from "@testing-library/dom";
 import { MemoryRouter, Routes, Route, useParams, useLocation } from "react-router-dom";
 import { fillClaimForm, setupUserEvent } from "../test/test-utils";
+import { getDefaultFnolEntryRoute } from "../utils/fnolEntryRoute";
 
 // DOM tests exercise full-form typing through React act(); give them room.
 vi.setConfig({ testTimeout: 20000 });
@@ -167,7 +168,7 @@ async function renderPage(options: { locale?: "ar" } = {}) {
 function RoutesWithStubs() {
   return (
     <Routes>
-      <Route path="/claims" element={<ClaimsList />} />
+      <Route path="/claims" element={<ClaimsList useModalIntake />} />
       <Route path="/claims/:claimId" element={<DetailsStub />} />
       <Route path="/map" element={<MapStub />} />
     </Routes>
@@ -178,7 +179,7 @@ async function renderPageAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/claims" element={<ClaimsList />} />
+        <Route path="/claims" element={<ClaimsList useModalIntake />} />
         <Route path="/claims/:claimId" element={<DetailsStub />} />
         <Route path="/map" element={<MapStub />} />
       </Routes>
@@ -207,6 +208,41 @@ async function openCreateModal(policyNumber = "POL-1000203", plateNumber = "ABC-
 }
 
 describe("ClaimsList", () => {
+  it("navigates to the centralized FNOL entry route when Add Claim is clicked", async () => {
+    vi.mocked(getClaims).mockResolvedValue([]);
+    render(
+      <MemoryRouter initialEntries={["/claims"]}>
+        <Routes>
+          <Route path="/claims" element={<ClaimsList />} />
+          <Route path="/claims/intake-v3" element={<div data-testid="intake-target">Intake V3 Target</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const user = setupUserEvent();
+    await user.click(await screen.findByRole("button", { name: "Add Claim" }));
+
+    expect(await screen.findByTestId("intake-target")).toBeTruthy();
+    expect(getDefaultFnolEntryRoute()).toBe("/claims/intake-v3");
+  });
+
+  it("opens the modal intake when useModalIntake prop is explicitly set to true", async () => {
+    vi.mocked(getClaims).mockResolvedValue([]);
+    render(
+      <MemoryRouter initialEntries={["/claims"]}>
+        <Routes>
+          <Route path="/claims" element={<ClaimsList useModalIntake />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const user = setupUserEvent();
+    await user.click(await screen.findByRole("button", { name: "Add Claim" }));
+
+    expect(await screen.findByPlaceholderText("POL-1234567")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /التحقق من البوليصة/i })).toBeTruthy();
+  });
+
   it("loads claims from GET /claims and renders them (no render loop)", async () => {
     vi.mocked(getClaims).mockResolvedValue([FULL_ROW]);
 
