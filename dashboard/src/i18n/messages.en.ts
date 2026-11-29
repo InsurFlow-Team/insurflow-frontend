@@ -27,6 +27,48 @@ export const en = {
   "claimStatus.REJECTED": "Rejected",
   "claimStatus.CLOSED": "Closed",
 
+  "intake.fields.source": "Report source",
+  "intake.fields.incidentType": "Incident type",
+  "intake.fields.incidentDate": "Incident date",
+  "intake.fields.incidentTime": "Incident time",
+  "intake.fields.description": "Incident description",
+  "intake.fields.estimatedSpeedKph": "Estimated speed (km/h)",
+  "intake.fields.locationDescription": "Location description",
+  "intake.fields.latitude": "Latitude",
+  "intake.fields.longitude": "Longitude",
+  "intake.fields.vehicleInvolvement": "How many vehicles were involved?",
+  "intake.sources.driverApp": "Driver app",
+  "intake.sources.callCenter": "Call center",
+  "intake.vehicleInvolvement.single": "One vehicle",
+  "intake.vehicleInvolvement.multiple": "Two or more vehicles",
+  "intake.incidentTypes.collision": "Collision",
+  "intake.incidentTypes.rearEnd": "Rear-end collision",
+  "intake.incidentTypes.sideImpact": "Side impact",
+  "intake.incidentTypes.parkingDamage": "Parking damage",
+  "intake.incidentTypes.other": "Other",
+  "intake.vehicles.title": "Vehicle details",
+  "intake.vehicles.plateNumber": "License plate",
+  "intake.vehicles.make": "Make",
+  "intake.vehicles.model": "Model",
+  "intake.vehicles.year": "Year",
+  "intake.vehicles.color": "Color",
+  "intake.vehicles.add": "Add vehicle",
+  "intake.vehicles.remove": "Remove vehicle",
+  "intake.vehicles.selectInvolvementFirst":
+  "Select the number of vehicles involved first.",
+  "intake.vehicles.extraDraftPreserved":
+  "Additional vehicle entries are kept in this draft and will reappear if you select multiple vehicles.",
+
+  "intake.title": "New Accident Intake",
+  "intake.steps.ariaLabel": "Accident intake progress",
+  "intake.steps.accident": "Accident Details",
+  "intake.steps.duplicates": "Duplicate Check",
+  "intake.steps.policy": "Policy Verification",
+  "intake.steps.review": "Review & Submit",
+  "intake.actions.previous": "Previous",
+  "intake.actions.next": "Next",
+
+
   // ─── Product lifecycle stages ─────────────────────────────────────────────
   "claimStage.NEW": "New",
   "claimStage.INTAKE_REVIEW": "Intake Review",
@@ -742,6 +784,54 @@ export const en = {
   "validation.employeeCodeFormat": "Employee code must be 2-20 characters: letters, digits, and hyphens only.",
   "validation.passwordTooShort": "Password must be at least 8 characters.",
   "validation.roleRequired": "Please select a role.",
+
+  "intake.steps.1": "Verification & Incident Details",
+  "intake.steps.2": "Vehicles & Involved Parties",
+  "intake.steps.3": "Field Inspection & Approval",
+  "intake.steps.1.desc": "Verify policy, check duplicates, and record incident details",
+  "intake.steps.2.desc": "Involved vehicles, drivers, passengers, and damaged property",
+  "intake.steps.3.desc": "Executive summary, surveyor dispatch, and claim approval",
+
+  // ─── V2 Duplicate-check section (lives inside Step 1) ────────────────────
+  "intake.duplicateCheck.title": "Preliminary duplicate check",
+  "intake.duplicateCheck.description":
+    "Before proceeding, check whether a similar accident has already been recorded. High-confidence matches must be reviewed before creating a new claim.",
+  "intake.duplicateCheck.summary.heading": "Data that will be used for the check",
+  "intake.duplicateCheck.summary.incidentDate": "Incident date",
+  "intake.duplicateCheck.summary.incidentTime": "Incident time",
+  "intake.duplicateCheck.summary.location": "Location",
+  "intake.duplicateCheck.summary.plates": "Plate numbers",
+  "intake.duplicateCheck.pending.title": "Check requested",
+  "intake.duplicateCheck.pending.body":
+    "The duplicate-check backend endpoint has not yet been deployed. Your request has been noted but no query was sent to the server.",
+  "intake.duplicateCheck.apiNotReady":
+    "Duplicate checking is not yet connected. The backend endpoint is pending confirmation. You may continue to the next step.",
+  "intake.duplicateCheck.requestButton": "Check for duplicates",
+  "intake.duplicateCheck.pendingNote":
+    "No server query was made. Continue when you are ready.",
+
+  // ── V2 Step 2 — accident parties ──────────────────────────────────────
+  "partyRole.driver": "Driver",
+  "partyRole.owner": "Owner",
+  "partyRole.passenger": "Passenger",
+  "partyRole.thirdParty": "Third party",
+  "partyRole.other": "Other",
+  "intake.parties.driverRequired":
+    "At least one party with the Driver role is required.",
+  "intake.parties.driverNameRequired": "Driver: full name is required.",
+  "intake.parties.driverPhoneRequired": "Driver: phone is required.",
+  "intake.parties.driverPhoneInvalid": "Driver: invalid phone number (must start with 05 and contain 10 digits).",
+  "intake.parties.partyPhoneInvalid": "Party: invalid phone number (must start with 05 and contain 10 digits).",
+  "intake.parties.driverNationalIdRequired": "Driver: national ID is required.",
+  "intake.parties.driverLicenseRequired": "Driver: license number is required.",
+  "intake.parties.partyNameRequired": "Party: full name is required.",
+  "intake.parties.partyPhoneRequired": "Party: phone is required.",
+  "intake.parties.partyNationalIdRequired": "Party: national ID is required (9 digits).",
+  "intake.parties.blockedHint":
+    "Complete the driver's details to continue to the next step.",
+  "intake.vehicles.secondaryPlateRequired": "Secondary vehicle: license plate number is required.",
+  "intake.vehicles.duplicatePlateDetected": "Duplicate license plate detected.",
+  "intake.vehicles.multipleVehiclesRequired": "Multiple vehicles selected: please add at least a second vehicle.",
 } as const;
 
 export type MessageKey = keyof typeof en;

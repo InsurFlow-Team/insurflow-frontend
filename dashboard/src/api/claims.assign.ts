@@ -19,6 +19,7 @@ export async function assignClaim(
     priority: ClaimPriority;
     notes: string;
     overrideCapacity?: boolean;
+    overrideReason?: string;
   },
 ): Promise<AssignClaimResult> {
   const response = await apiClient.post<ApiResponse<AssignClaimResult>>(
@@ -29,6 +30,9 @@ export async function assignClaim(
       notes: assignment.notes,
       ...(assignment.overrideCapacity
         ? { overrideCapacity: assignment.overrideCapacity }
+        : {}),
+      ...(assignment.overrideCapacity && assignment.overrideReason
+        ? { overrideReason: assignment.overrideReason }
         : {}),
     },
   );

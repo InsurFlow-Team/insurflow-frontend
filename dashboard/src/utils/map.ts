@@ -60,6 +60,15 @@ export function toMapCoordinates(
   return { latitude: lat, longitude: lng };
 }
 
+/** Coordinates are usable for incident creation only after an officer confirms the map pin. */
+export function toConfirmedMapCoordinates(
+  latitude: unknown,
+  longitude: unknown,
+  pinConfirmed: boolean | undefined,
+): MapCoordinates | null {
+  return pinConfirmed ? toMapCoordinates(latitude, longitude) : null;
+}
+
 export function claimCoordinates(claim: ClaimSummary): MapCoordinates | null {
   const point = claim.incidentCoordinates;
   if (!point || typeof point !== "object") return null;
