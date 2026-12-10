@@ -119,7 +119,7 @@ export default function V3AccidentIntakeWizard({ preview }: { preview?: V3Visual
     { id: 4, title: L("Duplicate comparison", "فحص الحوادث المشابهة"), description: L("Check all participating vehicle plates.", "افحص لوحات جميع المركبات المشاركة."), available: stepThreeComplete },
     { id: 5, title: L("Review and save incident", "المراجعة وحفظ الحادث"), description: L("Review and save the incident only.", "راجع واحفظ الحادث فقط."), available: stepThreeComplete },
   ];
-  const canContinue = step === 1 || (step === 2 && factsComplete) || (step === 3 && stepThreeComplete) || step === 4;
+  const canContinue = (step === 1 && stepOneComplete) || (step === 2 && factsComplete) || (step === 3 && stepThreeComplete) || step === 4;
   const submissionState = { duplicateState, duplicateBlocked: false, duplicateUnavailable, duplicateCandidateCount };
   const readiness = getV3Readiness(draft, submissionState, locale); const readinessFor = (id: string) => readiness.find((item) => item.id === id)!;
   const reporterCardStatus: V3ReadinessStatus = readinessFor("reporter").status === "ready" && !vehicleLinked ? "unavailable" : readinessFor("reporter").status;
