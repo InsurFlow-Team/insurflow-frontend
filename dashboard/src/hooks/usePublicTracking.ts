@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import axios from "axios";
 import { getClaimByToken, isValidTrackingToken } from "../api/publicTracking.service";
 import { getApiErrorMessage } from "../api/client";
 import type { PublicClaimDetails } from "../types/publicTracking";
@@ -40,13 +41,16 @@ export function usePublicTracking(token: string): UsePublicTrackingResult {
       const data = await getClaimByToken(token);
       setClaim(data);
       setLastUpdated(new Date());
-    } catch (requestError: any) {
+    } catch (requestError) {
       const errorMessage = getApiErrorMessage(requestError);
-      
+      const status = axios.isAxiosError(requestError)
+        ? requestError.response?.status
+        : undefined;
+
       // Handle specific error codes
-      if (requestError?.response?.status === 404) {
+      if (status === 404) {
         setError("رابط التتبع غير صالح أو منتهي الصلاحية");
-      } else if (requestError?.response?.status === 429) {
+      } else if (status === 429) {
         setError("تم تجاوز عدد المحاولات المسموح به. يرجى الانتظار قليلاً قبل المحاولة مرة أخرى.");
       } else {
         setError(errorMessage || "حدث خطأ أثناء تحميل المطالبة");

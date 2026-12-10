@@ -1,6 +1,24 @@
 // Lookup domain types + the policy-verification contract.
 
 export type PolicyStatus = "ACTIVE" | "EXPIRED" | "CANCELLED" | "SUSPENDED";
+export type PolicyKind = "UNIFIED_COMPULSORY" | "COMPLEMENTARY";
+export type VerificationIncidentType = "COLLISION" | "THEFT" | "FIRE" | "NATURAL_DISASTER";
+
+export interface VehicleLookupPolicy {
+  id: string;
+  policyNumber: string;
+  policyKind: PolicyKind;
+  status: Exclude<PolicyStatus, "SUSPENDED">;
+  startDate: string;
+  expiryDate: string;
+}
+
+export interface VehicleLookupData {
+  vehicle: { id: string; plateNumber: string; make: string; model: string; year: number; color: string };
+  customer: { id: string; fullName: string; phone: string } | null;
+  policies: { compulsory: VehicleLookupPolicy | null; complementary: VehicleLookupPolicy | null };
+  warnings: Array<{ code: string; policyKind?: PolicyKind; details?: string }>;
+}
 
 export interface VehicleInfo {
   plateNumber?: string | null;
@@ -29,6 +47,8 @@ export interface PolicyVerificationRequest {
   policyNumber?: string;
   plateNumber?: string;
   incidentDate?: string; // YYYY-MM-DD format
+  policyKind?: PolicyKind;
+  incidentType?: VerificationIncidentType;
 }
 
 export interface PolicyVerificationResponse {
@@ -40,12 +60,15 @@ export interface PolicyVerificationResponse {
     status: PolicyStatus;
     startDate: string;
     expiryDate: string;
+    /** Backend policy classification. Never infer this from policyType. */
+    policyKind?: PolicyKind | null;
     policyType?: string; // NEW: e.g., "COMPREHENSIVE", "THIRD_PARTY"
     coveredPerils?: string[]; // NEW: e.g., ["COLLISION", "THEFT", "FIRE"]
     deductibleAmount?: number; // NEW: deductible amount in policy currency
   };
   // NEW: detailed coverage information - can be null if unavailable
   coverage?: {
+    policyKind?: PolicyKind | null;
     policyType: string;
     effectiveFrom: string;
     effectiveTo: string;

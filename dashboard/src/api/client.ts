@@ -1,6 +1,5 @@
 import axios from "axios";
 
-import { mockAdapter } from "./mock/adapter";
 
 export const TOKEN_STORAGE_KEY = "insurflow_access_token";
 export const USER_STORAGE_KEY = "insurflow_user";
@@ -17,6 +16,7 @@ interface ApiErrorResponse {
   errors?: Array<{
     code?: string;
     details?: string;
+    reason?: string;
   }>;
 }
 
@@ -31,15 +31,6 @@ const apiClient = axios.create({
   },
 });
 
-// Development escape hatch while the real backend tunnel is down: with
-// VITE_USE_MOCK_API=true every request is served from localStorage (auth,
-// claims, users) by a custom axios adapter, so no service file changes.
-// `import.meta.env.DEV` is deliberate: vitest runs with mode "test" and
-// production builds are DEV=false, so neither can ever pick up mock responses.
-// See src/api/mock/seed.ts for the dev-only warning and the credentials.
-if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCK_API === "true") {
-  apiClient.defaults.adapter = mockAdapter;
-}
 
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_STORAGE_KEY);
@@ -90,7 +81,7 @@ export function getApiErrorMessage(error: unknown) {
 
     const data = error.response?.data;
     const details = (data?.errors ?? [])
-      .map((e) => e.details ?? e.code)
+      .map((e) => e.reason ?? e.details ?? e.code)
       .filter((detail): detail is string => Boolean(detail));
 
     if (details.length) {
@@ -116,6 +107,27 @@ export function getApiErrorCode(error: unknown) {
     return error.response?.data?.errors?.[0]?.code ?? null;
   }
 
+  return null;
+}
+
+export function getApiErrorReason(error: unknown) {
+  if (axios.isAxiosError<ApiErrorResponse>(error)) {
+    return error.response?.data?.errors?.[0]?.reason ?? null;
+  }
+  return null;
+}
+
+/**
+ * The backend's own `message` field, verbatim, or null when absent.
+ * Use when the contract requires the server's exact wording (e.g. closure
+ * rejections such as 422 PAYMENT_INCOMPLETE or 409 CLOSE_CONFLICT) instead of
+ * getApiErrorMessage, which may append structured `errors[].details`.
+ */
+export function getApiServerMessage(error: unknown): string | null {
+  if (axios.isAxiosError<ApiErrorResponse>(error)) {
+    const message = error.response?.data?.message;
+    return message ? message : null;
+  }
   return null;
 }
 
