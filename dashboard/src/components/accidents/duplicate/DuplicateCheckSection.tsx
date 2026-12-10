@@ -173,8 +173,8 @@ export default function DuplicateCheckSection(props: UseDuplicateCheckProps & { 
             ))}
           </div>
 
-           {/* Legacy claim checks may require a documented override. Incident matches are advisory. */}
-           {props.visualVariant !== "v3" && hasHighMatch && !overrideConfirmed && (
+           {/* High match override — required in both V2 and V3 */}
+           {hasHighMatch && !overrideConfirmed && (
             <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 space-y-3">
               <div className="flex items-start gap-2">
                 <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
@@ -207,7 +207,7 @@ export default function DuplicateCheckSection(props: UseDuplicateCheckProps & { 
             </div>
           )}
 
-           {props.visualVariant !== "v3" && overrideConfirmed && (
+           {overrideConfirmed && (
             <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-200 border border-emerald-500/30">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>تم اعتماد مبرر الفصل: {overrideReason}</span>
