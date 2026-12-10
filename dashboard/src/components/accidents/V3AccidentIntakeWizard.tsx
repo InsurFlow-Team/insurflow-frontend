@@ -59,7 +59,13 @@ export default function V3AccidentIntakeWizard({ preview }: { preview?: V3Visual
   const vehiclesAndPeopleComplete = vehicleIssues.length === 0 && partyIssues.length === 0;
   const primaryVehicle = getInsuredVehicle(draft.vehicles, draft.insuredVehicleClientId);
   const vehicleLinked = Boolean(primaryVehicle?.vehicleId) || primaryVehicle?.lookupStatus === "found";
-  const stepOneComplete = Boolean(draft.reporterCapacity && primaryVehicle?.plateNumber?.trim());
+  const stepOneComplete = Boolean(
+    draft.reporterCapacity &&
+    primaryVehicle?.plateNumber?.trim() &&
+    primaryVehicle?.lookupStatus !== "idle" &&
+    primaryVehicle?.lookupStatus !== "checking" &&
+    primaryVehicle?.lookupStatus !== undefined
+  );
   const stepThreeComplete = vehiclesAndPeopleComplete && reporterComplete;
   const stepThreeBlockers = step !== 3 ? [] : [
     ...vehicleIssues.map((issue) => vehicleBlockerMessage[issue]),
