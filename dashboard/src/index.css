@@ -190,12 +190,9 @@
 }
 
 /* ─── Arabic font scaling ────────────────────────────────────────────── */
-/* Tajawal renders ~10% larger than Latin equivalents at the same px size.
-   Scoping a slight reduction to :lang(ar) keeps the dashboard compact
-   without touching the landing page's deliberate large display text.    */
-:lang(ar),
-[dir="rtl"] {
-  font-size: 0.9375rem; /* 15px */
+/* Applied only inside the dashboard app root — not on the public landing. */
+#root:not(:has(.public-site)) {
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
