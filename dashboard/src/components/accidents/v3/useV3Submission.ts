@@ -38,10 +38,10 @@ export function useV3Submission(draft: AccidentIntakeDraft, state: V3SubmissionS
         ? (error as { response?: { data?: { errors?: Array<{ code?: string }> } } }).response?.data?.errors?.[0]?.code
         : undefined;
       setOutcome({ kind: "unknown", message: ambiguous
-        ? "The server outcome could not be confirmed. Do not retry; investigate before creating another report."
+        ? "تعذّر التأكد من نتيجة الإرسال — قد يكون الخادم بطيئاً أو في حالة بدء تشغيل. لا تُعِد الإرسال؛ تحقق من قائمة الحوادث بعد لحظات وإذا لم يظهر الحادث تواصل مع الدعم."
         : code === "REPORTER_CAPACITY_MISMATCH" || code === "INVALID_REPORTER_REF"
-          ? reporterErrorMessage(code, "en")
-          : "Incident registration was rejected. Correct the reported issue and retry safely." });
+          ? reporterErrorMessage(code, "ar")
+          : "تم رفض تسجيل الحادث. صحّح المشكلة المذكورة وأعِد المحاولة." });
       if (!ambiguous) lockRef.current = false;
     }
   }, [draft, enabled, state]);

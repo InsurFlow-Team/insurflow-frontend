@@ -23,6 +23,7 @@ interface ApiErrorResponse {
 const apiClient = axios.create({
   baseURL:
     import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000/api/v1",
+  timeout: 45000, // 45s — allows Render free-tier cold start (~30s) to complete
   headers: {
     "Content-Type": "application/json",
     ...(import.meta.env.VITE_NGROK_SKIP_WARNING === "true"
