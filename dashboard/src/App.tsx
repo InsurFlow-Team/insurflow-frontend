@@ -15,6 +15,7 @@ import Profile from "./pages/Profile";
 import Unauthorized from "./pages/Unauthorized";
 import Login from "./pages/Login";
 import LandingPage from "./pages/LandingPage";
+import { HomePage, PlatformPage, AboutPage, ContactPage } from "./components/public-site/PublicPages";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleGuard from "./routes/RoleGuard";
 import LoadingState from "./components/ui/LoadingState";
@@ -33,7 +34,10 @@ function App() {
     <I18nProvider>
       <ToastProvider>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/platform" element={<PlatformPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<Login />} />
         {import.meta.env.DEV && <Route path="/__dev/fnol-v3-preview" element={<DevV3VisualPreview />} />}
 
