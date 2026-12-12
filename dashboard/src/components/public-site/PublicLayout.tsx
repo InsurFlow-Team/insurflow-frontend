@@ -4,6 +4,7 @@ import { Link, NavLink } from "react-router-dom";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
 import { useTranslation } from "../../i18n/context";
 import { usePublicMotion } from "../../hooks/usePublicMotion";
+import "../../styles/public-site.css";
 
 const links = [
   ["public.nav.home", "/", Home],
