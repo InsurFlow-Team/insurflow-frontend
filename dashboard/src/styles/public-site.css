@@ -1,4 +1,4 @@
-.public-site { overflow: clip; background: var(--color-background); color: var(--color-text); }
+.public-site { overflow: clip; background: var(--color-background); color: var(--color-text); font-size: 1rem; line-height: 1.7; }
 .public-shell { width: min(100% - 2rem, 76rem); margin-inline: auto; }
 .public-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgb(226 232 240 / .8); background: rgb(255 255 255 / .86); backdrop-filter: blur(16px); }
 .public-header__inner { display: flex; min-height: 4.75rem; align-items: center; justify-content: space-between; gap: 1rem; }
